@@ -1,0 +1,6 @@
+{
+  "train": 260,
+  "test": 94,
+  "exact_order": 0.9893617021276596,
+  "false_alarm": 0.0
+}

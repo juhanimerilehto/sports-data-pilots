@@ -1,0 +1,6 @@
+{
+  "train_windows": 34076,
+  "test_people": 19,
+  "active_time_f1": 0.7432597427894094,
+  "all_active_f1": 0.3936212369855592
+}

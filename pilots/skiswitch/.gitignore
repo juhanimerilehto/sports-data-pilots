@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+data/
+.env
+*.pkl
+*.mat
+*.csv
+*.xz
+*.xlsx
+
+/sample.json
+/report.json

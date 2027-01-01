@@ -1,14 +1,14 @@
 # Sports Data Pilots
 
-[English](README.en.md) · Pilotit 01–20 · Varattu DOI 10.5281/zenodo.25854236 · [Viitetiedot](CITATION.cff)
+[English](README.en.md) · Pilotit 01–20 · [DOI 10.5281/zenodo.25854236](https://doi.org/10.5281/zenodo.25854236) · [Viitetiedot](CITATION.cff)
 
 **Voiko pyörälaskurin puuttuvan tunnin arvioida muiden laskurien tiedoista? Entä mistä huomaa, että kahden liikeanturin tiedot vaihtuivat keskenään?** Tässä kokoelmassa on 20 Python-pilottia urheilun ja liikunnan datan analyysiin. Voit tutkia valmiita esimerkkejä tai kokeilla menetelmiä omilla tiedoillasi.
 
-[Kaksikielinen selainopas](guide/Sports-Data-Pilots.html) · [Kuvitettu PDF](guide/Sports-Data-Pilots.pdf) · [PowerPoint](guide/Sports-Data-Pilots.pptx) · [Vertailukokeet](EVALUATION.md)
+[Lataa selainopas · HTML](https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots.html) · [Lataa kokoelma · ZIP](https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots-1.0.0.zip) · [Kuvitettu PDF](guide/Sports-Data-Pilots.pdf) · [PowerPoint](guide/Sports-Data-Pilots.pptx) · [Vertailukokeet](EVALUATION.md)
 
 ## Avaa esimerkit selaimessa
 
-[Lataa kokoelma](https://github.com/juhanimerilehto/sports-data-pilots/archive/refs/heads/main.zip), pura ZIP ja avaa `guide/Sports-Data-Pilots.html` selaimessa. Valitse aihe, tarkastele koetta ja lataa halutessasi esimerkkisyöte tai sen laskettu tulos. Hakemisto toimii ilman asennuksia ja verkkoyhteyttä. Voit avata yksittäisen pilotin lisäämällä osoitteen loppuun esimerkiksi `?pilot=06&lang=fi`.
+Avaa ladattu HTML-tiedosto selaimessa. Jos latasit kokoelman, pura ZIP ja avaa `guide/Sports-Data-Pilots.html`. PDF-opas on mukana ZIP-paketissa. Valitse aihe, tarkastele koetta ja lataa halutessasi esimerkkisyöte tai sen laskettu tulos. Hakemisto toimii ilman asennuksia ja verkkoyhteyttä. Voit avata yksittäisen pilotin lisäämällä osoitteen loppuun esimerkiksi `?pilot=06&lang=fi`.
 
 Esimerkit käyttävät synteettistä dataa. Jokaisella työkalulla on erillinen vertailukoe. Näet sen tuloksen, koeasetelman, alkuperäislähteet ja rajoitukset pilotin omasta englanninkielisestä ohjeesta.
 
@@ -71,6 +71,6 @@ print(result[0])
 
 Tarkista, että aineiston aikaväli, yksiköt ja mittaustapa sopivat valittuun menetelmään. Arvioi tulos itsenäisellä aineistolla ennen käyttöä. Pidä tunnisteet ja alkuperäiset mittaustiedostot poissa versionhallinnasta. Sykepilotti on tarkoitettu tutkimusaineiston laadun tarkistamiseen.
 
-Kokoelman ylläpitäjä on Juhani Merilehto. Viittaa [kokoelmaan](CITATION.cff) ja nimeä käyttämäsi pilotti ja versio. Ohjelmat ja dokumentaatio on toteutettu tekoälyavusteisesti. [MIT-lisenssi](LICENSE) koskee ohjelmakoodia. Ulkopuolisten aineistojen ja lähteiden käyttöehdot ovat erillisiä. Kuvitettu opas käyttää tätä kokoelmaa varten tuotettuja tekoälykuvia.
+Kokoelman ylläpitäjä on Juhani Merilehto · University of Turku - Faculty of Technology. Viittaa [kokoelmaan](CITATION.cff) ja nimeä käyttämäsi pilotti ja versio. Ohjelmat ja dokumentaatio on toteutettu tekoälyavusteisesti. [MIT-lisenssi](LICENSE) koskee ohjelmakoodia. Ulkopuolisten aineistojen ja lähteiden käyttöehdot ovat erillisiä. Kuvitettu opas käyttää tätä kokoelmaa varten tuotettuja tekoälykuvia.
 
 [Liikelabra](https://github.com/juhanimerilehto/liikelabra) sisältää seuraavat 20 pilottia. Siinä voit analysoida omia taulukoita suoraan selaimessa.

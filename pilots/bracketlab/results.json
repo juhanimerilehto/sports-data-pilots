@@ -1,0 +1,48 @@
+{
+  "logistic": {
+    "random": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.32140000000000046,
+      "mean_rematches": 0.846,
+      "trial_sd": 0.07166151919498599
+    },
+    "seeded": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.48933333333333373,
+      "mean_rematches": 4.0,
+      "trial_sd": 0.1070908233437603
+    },
+    "adaptive": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.5157333333333326,
+      "mean_rematches": 2.376,
+      "trial_sd": 0.0783809500665392
+    }
+  },
+  "normal": {
+    "random": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.16993333333333402,
+      "mean_rematches": 0.846,
+      "trial_sd": 0.05766181097090562
+    },
+    "seeded": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.2710666666666665,
+      "mean_rematches": 4.0,
+      "trial_sd": 0.08518330561533488
+    },
+    "adaptive": {
+      "matches": 30,
+      "games_per_team": 5,
+      "close_fraction": 0.30073333333333335,
+      "mean_rematches": 2.374,
+      "trial_sd": 0.06426953658875513
+    }
+  }
+}

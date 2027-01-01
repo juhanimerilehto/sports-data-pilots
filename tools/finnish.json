@@ -1,0 +1,82 @@
+{
+  "1": {
+    "schema": "train- ja calibration-rivillä ovat tunti, viikonpäivä, vertailulaskurien lukemat ja kohdelaskurin lukema. Jätä viimeinen sarake pois query-riveiltä. Puuttuvan lukeman arvo on null. Valinnainen max_width rajaa välin leveyden ohituksina tunnissa.",
+    "limits": "Tarvitset ehjiä vertailumittauksia. Toimintaympäristön muutokset ja kohdelaskurin viat voivat vääristää virhearviota."
+  },
+  "2": {
+    "schema": "Anna train- ja query-listoissa erikseen rajatut liikesyklit. Kussakin on molempien ranteiden ja nilkkojen x- ja y-koordinaatit pikseleinä, kuten LWrist_x ja LWrist_y. Lisää opetussyklin Label-kenttään gear2, gear3 tai gear4. Kyselyjen järjestys säilyy.",
+    "limits": "Vähäinen ääniosuus on syy tarkistaa luokitus. Eri videoiden välisiä tekniikan vaihdon hetkiä ei voida päätellä. Mukana ei ole urheilijoiden videoita tai liikeratoja."
+  },
+  "3": {
+    "schema": "donors sisältää kokonaisia askelprofiileja ja day yhden vajaan profiilin, jonka puuttuvat arvot ovat null. Käytä kaikissa samaa aikajakoa. Oletuksena yksi arvo vastaa yhtä tuntia.",
+    "limits": "Vertailupäivien hajonta kuvaa herkkyyttä. Puuttuvat tunnit voivat olla muita aktiivisempia. Tasatilanteessa ensimmäinen tunti valitaan huipuksi."
+  },
+  "4": {
+    "schema": "Anna train-listassa suomenkielisen nimen ja tyyppikoodin pareja. Syötä uudet nimet query-listana. Tuloskoodit ovat merkkijonoja.",
+    "limits": "Käytä julkisia nimiä ilman henkilötietoja. Painot kuvaavat naapurien suhteellista tukea. Toistuvat nimet ja vakiopäätteet voivat parantaa testitulosta."
+  },
+  "5": {
+    "schema": "train-rivit sisältävät describe-funktion piirrevektorin ja luokan. Luokka 0 tarkoittaa muuta toimintaa, 1 uintia ja 5 käännöstä. signal sisältää 30 näytettä sekunnissa järjestyksessä ax, ay, az, gx, gy, gz.",
+    "limits": "Luokka 0 sisältää levon ohella muutakin toimintaa. Tulos kertoo mahdolliset käännökset ja jaksojen pistemäärät. Lähdön, maaliintulon ja altaan pituuden tiedot puuttuvat."
+  },
+  "6": {
+    "schema": "history sisältää asematunnuksittain päivittäiset lähtömäärät, joista on vähennetty palautukset. Anna vähintään 28 peräkkäistä päivää asemaa kohti. start_weekday kertoo ensimmäisen päivän viikonpäivän. Maanantai on 0.",
+    "limits": "Kirjatuista matkoista eivät näy siirrot, asemien täyttöaste tai toteutumaton kysyntä. Vaihteluväli perustuu vain seitsemään aiempaan virheeseen asemaa kohti."
+  },
+  "7": {
+    "schema": "train sisältää windows-funktiolla tuotetun piirrevektorin ja luokan pareja. Tausta on 0, istuutuminen 7 ja nousu 8. signal sisältää kolme kiihtyvyys- ja kolme kulmanopeuskanavaa 50 hertsin taajuudella.",
+    "limits": "Menetelmä perustuu HAPT-aineiston vyötäröanturiin. Tarkastelu tehdään jälkikäteen. Lähekkäiset tapahtumat voivat yhdistyä. Tarkista toimivuus erikseen arkikäytössä."
+  },
+  "8": {
+    "schema": "x-taulukon ulottuvuudet ovat havainto, anturi ja piirre. y sisältää toimintaluokat ja group osallistujien erotteluun tarvittavat tunnisteet. budget rajaa anturien määrän välille 1–8.",
+    "limits": "Kustannus lasketaan laitemäärästä. Akunkesto jää laskelman ulkopuolelle. Pienessä aineistossa valittu yhdistelmä voi vaihdella osallistujien mukaan."
+  },
+  "9": {
+    "schema": "train-rivillä ovat menetyspaikan x ja y, puoliajan alusta kuluneet sekunnit sekä regained. Anna koordinaatit prosenttiyksikköinä pallon menettäneen joukkueen näkökulmasta. Jätä regained pois query-riveiltä.",
+    "limits": "Tulos riippuu pallonmenetyksen määritelmästä. Syöttöaineistosta puuttuvat kirjaamattomat tapahtumat ja hallinta ilman syöttöä. Tulos ei yksilöi prässitaktiikkaa."
+  },
+  "10": {
+    "schema": "train-rivillä ovat pelatut syöttösarjat, juoksut, menetetyt hilat ja lopullinen pistemäärä. query sisältää kolme ensimmäistä lukua. Käytä 20 syöttösarjan otteluita.",
+    "limits": "Käytä samoja sääntöjä ja tarkasteluhetkiä kuin opetusvaiheessa. Jätä pois sateen lyhentämät pelit ja ennen tarkasteluhetkeä päättyneet lyöntivuorot."
+  },
+  "11": {
+    "schema": "train-rivi koostuu juoksijan tunnisteesta, askelen piirrevektorista ja jarrutusvoiman vähintään nollan suuruisesta tavoitearvosta. query sisältää piirrevektorit. Tarvitset vähintään kolme juoksijaa.",
+    "limits": "Virhearvio voi muuttua alustaa vaihdettaessa. Voiman yksikkö on sama kuin opetusaineistossa. Käytä tulosta tutkimusaineiston laadun tarkistamiseen."
+  },
+  "12": {
+    "schema": "Anna train-listassa saman kiipeilyreitin otetunnusten sarjoja. Merkitse sequence-radassa yksi puuttuva kosketus arvolla null. Anna kunkin käden ja jalan rata erikseen.",
+    "limits": "Tarvitset merkityt kosketukset. Ohjelma ei lue kuvia, korjaa havaintoja automaattisesti tai ehdota otteita, joita opetusaineistossa ei ole."
+  },
+  "13": {
+    "schema": "train sisältää describe-funktion piirrevektorit sekä aktiivisuuden arvon 0 tai 1. Anna signal-kentässä kolme kiihtyvyyslukemaa g-yksiköissä 50 hertsin taajuudella. gap kertoo sekunteina pisimmän yhdistettävän tauon.",
+    "limits": "Menetelmä etsii yhtäjaksoisia toistosarjoja. Jatkuvasta liikkeestä ei voi päätellä harjoittelijan tarkoittamaa sarjajakoa. Aikaleimat ovat mittausikkunoiden keskeltä."
+  },
+  "14": {
+    "schema": "train- ja query-kenttien mittausikkunoissa on kolme laitetta, ajanhetket ja kolme kiihtyvyysakselia. Opetusaineiston järjestys on ranne, rinta, nilkka. Kyselyn järjestys saa vaihdella.",
+    "limits": "Kokeessa vaihdettiin kanavien järjestystä. Anturin irtoaminen tai kiinnityskulman muutos vaatii erillistä tarkastelua."
+  },
+  "15": {
+    "schema": "rallies yhdistää tallenteen tunnisteen lyöntien järjestettyyn luetteloon. query on etsitty lyöntisarja. Valinnainen k määrää tulosten lukumäärän.",
+    "limits": "Järjestys kuvaa sarjojen samankaltaisuutta. Valmentajan on arvioitava taktinen hyöty erikseen. Mukana ei ole videoita tai paikannustietoja."
+  },
+  "16": {
+    "schema": "train-rivillä ovat syöttäjä, syöttöpuoli, pistetilanne ja suunta. Käytä suuntakoodeja 4, 5 ja 6. Jätä suunta pois query-riviltä. Anna puoli ja pistetilanne tekstiluokkina.",
+    "limits": "Kirjattujen pisteiden otos voi olla valikoitunut. Käytä vain aineistoa, johon sinulla on oikeus. Valinnaisen Tennis Abstract -aineiston lisenssi on CC BY-NC-SA 4.0. Pelipisteitä ja pelaajamalleja ei jaeta."
+  },
+  "17": {
+    "schema": "sites sisältää tunnisteen, nimen, tyypin sekä itä- ja pohjoiskoordinaatit metreinä samassa tasokoordinaatistossa. labels-rivillä ovat kaksi tunnistetta ja tieto samasta kohteesta arvona 0 tai 1. Anna radius metreinä.",
+    "limits": "Tarkista ehdotukset käsin. Samassa osoitteessa voi olla useampi kenttä. Simulaatiossa testattiin numeroituja lähikenttiä. Tuloksesta ei voi päätellä kaksoiskirjausten yleisyyttä Suomessa."
+  },
+  "18": {
+    "schema": "train sisältää kokonaisten pallorallien tapahtumasarjoja. query on tarkistettava sarja. Valinnainen allowed yhdistää kunkin tapahtuman sallittuihin seuraajiin. Huomioi myös START ja END.",
+    "limits": "Kokeessa korjattava kohta tunnettiin ennalta. Kirjaustavat vaihtelevat. Tarkista muutosehdotukset alkuperäisestä ottelusta."
+  },
+  "19": {
+    "schema": "strengths sisältää joukkueiden oletetut vahvuudet. Joukkueita on oltava parillinen määrä. budget rajaa ottelumäärän, trials toistot ja noise lähtösijoitusten epävarmuuden. Valinnainen link on logistic tai normal.",
+    "limits": "Simulaatio vertaa kokonaisia kierroksia. Vapaavuorot, pudotuspelit, yhtäaikaiset kenttävaraukset ja pelaajien kokemus jäävät ulkopuolelle."
+  },
+  "20": {
+    "schema": "train-rivit yhdistävät piirrevektorin ja absoluuttisen sykevirheen lyönteinä minuutissa. query sisältää piirrevektorit. describe käyttää kahdeksan sekunnin BVP-signaalia 64 hertsin taajuudella ja ranteen 256 × 3 kiihtyvyysmatriisia 32 hertsin taajuudella.",
+    "limits": "Tulos koskee tässä käytettyä piikin tunnistusta. Voimakkaan liikkeen poistaminen voi muuttaa tutkittavaa joukkoa. Käytä vain tutkimusaineiston laadun tarkastamiseen."
+  }
+}

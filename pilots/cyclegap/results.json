@@ -1,0 +1,23 @@
+{
+  "Auroransilta": {
+    "test": 8759,
+    "kept": 7980,
+    "mae": 10.47770582137908,
+    "calendar_mae": 23.32218045112782,
+    "coverage": 0.9197994987468672
+  },
+  "Huopalahti (asema)": {
+    "test": 8749,
+    "kept": 8729,
+    "mae": 9.7313425998081,
+    "calendar_mae": 19.952801008133807,
+    "coverage": 0.9003322259136213
+  },
+  "Kuusisaarentie": {
+    "test": 8749,
+    "kept": 8336,
+    "mae": 6.454133592409632,
+    "calendar_mae": 19.308901151631478,
+    "coverage": 0.9810460652591171
+  }
+}

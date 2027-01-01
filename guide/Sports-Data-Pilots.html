@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LJf/R4iSm6315W1z4ajt1vlSAgZi4irTRjRuaf/PvvY='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mJPv4OcPU59DDnqPu9mFADINpvQta3GqE2DSoqk0WQA='; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>Sports Data Pilots</title>
@@ -151,7 +151,9 @@ function language(english){
  get('group').replaceChildren(...groups.map((v,i)=>option(v[+en],i)));get('group').value=n;
  get('group').setAttribute('aria-label',t('Aihe','Topic'));get('mobile').setAttribute('aria-label',t('Valitse pilotti','Select a pilot'));
  get('searchLabel').textContent=t('Hae pilottia','Find a pilot');get('q').placeholder=t('Esim. uimari','Try cycling');
- get('pdf').textContent=t('Kuvitettu opas · PDF','Illustrated guide · FI');
+ const bundled=/\/guide\/Sports-Data-Pilots\.html$/i.test(location.pathname);
+ get('pdf').textContent=bundled?t('Kuvitettu opas · PDF','Illustrated guide · FI'):t('Lataa PDF ↗','Download PDF · FI ↗');
+ get('pdf').href=bundled?'Sports-Data-Pilots.pdf':'https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots.pdf';
  filter()
 }
 get('q').oninput=filter;get('group').onchange=filter;get('mobile').onchange=()=>select(+get('mobile').value,false);

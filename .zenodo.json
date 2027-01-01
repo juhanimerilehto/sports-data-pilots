@@ -2,7 +2,8 @@
   "title": "Sports Data Pilots — Twenty Python pilots for sports data analysis and machine learning",
   "creators": [
     {
-      "name": "Merilehto, Juhani"
+      "name": "Merilehto, Juhani",
+      "affiliation": "University of Turku - Faculty of Technology"
     }
   ],
   "description": "<p>Study gaps in cycling and activity records, classify movements, inspect game sequences and check sensor data. The collection brings together 20 Python pilots with synthetic examples, test code, evaluation scripts, reported results and data-source notes. The original source datasets are not included. Each method has a specific evaluation setting and limits.</p><p>Software under the MIT license. Third-party material and data remain subject to their own terms. Please cite this collection and name the pilot and version used.</p><p><a href=\"https://github.com/juhanimerilehto/sports-data-pilots\">Source code and instructions</a></p>",
@@ -27,5 +28,6 @@
       "scheme": "url",
       "resource_type": "software"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.25854236"
 }

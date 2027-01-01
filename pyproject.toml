@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=65","wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sports-data-pilots"
+version = "1.0.0"
+description = "Twenty Python pilots for sports data analysis and machine learning"
+readme = "README.en.md"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.23.5,<2", "threadpoolctl>=3.1,<4", "scikit-learn>=1.2.1,<1.6", "scipy>=1.10,<1.15"]
+authors = [{name = "Juhani Merilehto"}]
+license = {file = "LICENSE"}
+
+[project.scripts]
+sports-data-pilots = "sports_data_pilots.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/juhanimerilehto/sports-data-pilots"
+Issues = "https://github.com/juhanimerilehto/sports-data-pilots/issues"
+
+[tool.setuptools]
+packages = ["sports_data_pilots"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+sports_data_pilots = ["catalog.json", "models/*.py"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib --capture=sys"
+testpaths = ["tests"]

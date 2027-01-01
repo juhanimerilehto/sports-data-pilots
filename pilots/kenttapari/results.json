@@ -1,0 +1,5 @@
+{
+  "simulated_test_clusters": 200,
+  "precision_at_100": 0.93,
+  "distance_precision": 0.39
+}

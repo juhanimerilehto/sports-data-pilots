@@ -1,0 +1,16 @@
+{
+  "test_swimmers": 12,
+  "threshold": 0.45,
+  "selected": {
+    "turns": 39,
+    "detected": 27,
+    "matched": 21,
+    "event_f1": 0.6363636363636364
+  },
+  "default": {
+    "turns": 39,
+    "detected": 43,
+    "matched": 22,
+    "event_f1": 0.5365853658536586
+  }
+}

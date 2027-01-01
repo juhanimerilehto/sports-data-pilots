@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%HASH%%'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Sports Data Pilots</title>
+<style>
+:root{--ink:#131144;--text:#383d5b;--green:#00675e;--accent:#b80850;--light:#eff7f5;--faint:#e4e6ed;--bg:#fff;--line:#c4c9d6}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fb;color:var(--text);font:16px/1.53 system-ui,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 13px}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #0b75de;outline-offset:3px}
+button:hover,a:hover{color:var(--accent)}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+p,h1,h2,h3{margin:0 0 .65em}
+header{background:var(--ink);color:white}
+.wrap{width:min(1360px,93%);margin:0 auto}
+.top,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:18px 0}
+.title{font-size:clamp(20px,3vw,26px);font-weight:750;letter-spacing:-.035em}
+.top a{color:white;font-weight:550}
+.top button{color:white;background:transparent;border:0;min-width:45px;padding:6px;margin:0}
+.top button[aria-pressed="true"]{color:var(--ink);background:white;font-weight:800}
+.top :focus-visible{outline-color:#abeee2}
+main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:clamp(25px,4vw,70px);align-items:start;padding:32px 0 42px}
+aside{min-width:0}
+aside strong{font-size:18px;color:var(--ink)}
+aside label{display:block;color:var(--ink);font-weight:700;font-size:14px}
+input,select{width:100%;margin:7px 0;min-width:0}
+select{font-size:15px}
+#count{font-variant-numeric:tabular-nums;color:var(--green);font-weight:700}
+#list{max-height:calc(100vh - 324px);min-height:250px;overflow:auto;scrollbar-width:thin;margin-top:8px;padding:5px 10px 5px 4px}
+#list button{display:grid;grid-template-columns:29px 1fr;gap:9px;font-weight:540;border:0;border-bottom:1px solid var(--faint);border-radius:0;text-align:left;background:transparent;width:100%;padding:12px}
+#list button[aria-current="true"]{color:var(--ink);font-weight:800;background:#e1e9fa;border-radius:7px}
+#list button:hover{background:#eeeef6}
+#list span{color:var(--accent);font-variant-numeric:tabular-nums}
+article{min-width:0;background:white;box-shadow:0 4px 26px #221f500b;border:1px solid var(--faint);border-radius:16px;padding:clamp(20px,3.8vw,52px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 35%;align-items:center;gap:14px}
+.hero img{height:auto;max-height:352px;object-fit:contain;display:block;width:100%}
+h1{font-size:clamp(28px,3.25vw,48px);font-weight:740;letter-spacing:-.037em;line-height:1.09;color:var(--ink);overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;color:var(--ink);letter-spacing:-.025em}
+.eyebrow{font-weight:780;font-size:16px;color:var(--accent);margin-bottom:20px}
+.intro{font-size:clamp(16px,1.3vw,20px)}
+.evidence{background:var(--light);color:#144740;border-left:4px solid var(--green);padding:16px 21px;margin:20px 0 28px}
+.evidence h2{color:var(--green);font-size:18px}
+.evidence p:last-child{margin-bottom:0}
+.block{margin-top:24px;padding-top:22px;border-top:1px solid var(--faint)}
+.actions{justify-content:flex-start;gap:10px;margin-top:14px}
+.actions a{padding:9px 5px}
+.actions button{font-weight:660;color:var(--green);border-color:var(--green)}
+.actions button:hover{background:var(--light)}
+.actions button:first-child{color:white;background:var(--green)}
+pre{background:var(--ink);color:#fafafe;border-radius:9px;margin:12px 0 0;padding:16px;max-height:320px;overflow:auto;font:14px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+details{margin-top:15px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding:8px 0}
+footer{padding:20px 0 36px;font-size:14px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:22px;margin-top:24px;border-top:1px solid var(--faint)}
+.next button{font-weight:650;border:0;padding:8px}
+.next button:disabled{opacity:.4;cursor:default}
+.small{font-size:14px}
+[hidden]{display:none!important}
+#mobile{display:none}
+@media (max-width:950px){main{grid-template-columns:226px minmax(0,1fr);gap:20px}.hero{grid-template-columns:1fr}.hero img{max-height:210px}.hero p{margin-bottom:0}article{padding:24px}.eyebrow{margin-bottom:10px}}
+@media (max-width:760px){.top{padding:10px 0;gap:4px}.title{font-size:21px}.top .lab{display:none}.top button{min-width:38px}main{display:block;padding:18px 0 0}#list{display:none}#mobile{display:block}aside{margin-bottom:12px}#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}article{padding:18px}.hero img{max-height:196px;order:-1}.intro{font-size:16px}h1{font-size:31px}.evidence{padding:15px}.next{flex-wrap:wrap}.actions{align-items:stretch}summary{font-size:16px}}
+@media (max-width:390px){#filters{display:block}.title{font-size:19px}.hero img{max-height:162px}}
+@media print{body{background:white;color:black}header,aside,.next,.actions,footer{display:none}main,article{display:block;padding:0;border:0;box-shadow:none}.hero{grid-template-columns:1fr 30%}.wrap{width:100%}details{display:none}pre{background:white;color:black}h1{font-size:28px}.evidence,.block{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><span class="title">Sports Data Pilots</span><div class="row"><a class="lab" href="https://github.com/juhanimerilehto/liikelabra">Liikelabra ↗</a><div><button id="fi" lang="fi" aria-pressed="true">FI</button><button id="en" lang="en" aria-pressed="false">EN</button></div></div></div></header>
+<main class="wrap">
+<aside>
+<div class="row"><label for="q" id="searchLabel">Hae pilottia</label><span id="count" aria-live="polite"></span></div>
+<div id="filters"><input type="search" id="q" autocomplete="off"><select id="group"></select></div>
+<div id="list"></div><select id="mobile"></select>
+</aside>
+<article id="panel" aria-labelledby="heading"></article>
+<noscript>Ota JavaScript käyttöön tai avaa PDF-opas. Enable JavaScript or see the PDF guide.</noscript>
+</main>
+<footer class="wrap row"><span>Juhani Merilehto · Sports Data Pilots 1.0</span><span><a id="pdf" href="Sports-Data-Pilots.pdf">PDF</a> · <a href="https://github.com/juhanimerilehto/sports-data-pilots">GitHub ↗</a> · <a href="https://github.com/juhanimerilehto/liikelabra">Liikelabra ↗</a></span></footer>
+<script>
+'use strict';
+const cards=/*DATA*/null;
+const get=id=>document.getElementById(id);
+const groups=[['Kaikki aiheet','All topics'],['Arki ja pyöräily','Activity and cycling'],['Liike ja anturit','Motion and sensors'],['Liikuntapaikat','Facilities'],['Pelit ja turnaukset','Games and tournaments']];
+const locale=()=>en?'en':'fi', t=(fi,eng)=>en?eng:fi, pad=i=>String(i).padStart(2,'0');
+let en=false,id=1,visible=cards;
+function el(tag,txt='',cls=''){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e
+}
+function option(txt,val){const e=el('option',txt);e.value=String(val);return e}
+function action(txt,fn,disabled=false){const e=el('button',txt);e.disabled=disabled;e.addEventListener('click',fn);return e}
+function pretty(obj){return JSON.stringify(obj,null,2)+'\n'}
+function save(filename,obj){
+ const url=URL.createObjectURL(new Blob([pretty(obj)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function details(label,content,code=false){const d=el('details');d.append(el('summary',label),el(code?'pre':'p',content));return d}
+function select(i,scroll){
+ id=i;
+ for(const btn of get('list').querySelectorAll('button'))btn.setAttribute('aria-current',String(+btn.dataset.id===id));
+ get('mobile').value=id;
+ const root=get('panel');root.replaceChildren();
+ const r=cards[id-1];
+ const hero=el('div','','hero'),title=el('div'),image=el('img');
+ image.alt='';image.src=r.image;image.width=300;image.height=300;
+ const h=el('h1',t(r.question,r.en));h.id='heading';h.tabIndex=-1;
+ title.append(el('div',pad(id)+'  /  '+r.name+'  ·  '+groups[r.category+1][+en],'eyebrow'),h,el('p',t(r.fi,r.method),'intro'));
+ hero.append(title,image);
+ const evidence=el('section','','evidence');
+ evidence.append(el('h2',t('Mitä kokeessa havaittiin?','What did the evaluation find?')),el('p',t(r.evidence,r.results)));
+ const demo=el('section');
+ demo.append(el('h2',t('Kokeile esimerkillä','Try a worked example')),el('p',t('Alla on laskettu esimerkki synteettisellä aineistolla. Yllä oleva vertailu kuvaa erillistä koetta. Saat saman tuloksen ajamalla komennon asennetulla Python-paketilla.','The synthetic example below is separate from the benchmark above. To reproduce it, run this command with the Python package installed.')));
+ const repo='https://github.com/juhanimerilehto/sports-data-pilots/tree/main/pilots/'+r.key;
+ const actions=el('div','','actions');
+ const src=el('a',t('Ohje ja lähdekoodi ↗','Guide and code ↗'));src.href=repo;
+ actions.append(action(t('Lataa syöte','Download input'),()=>save(r.key+'-input.json',r.sample)),action(t('Lataa tulos','Download result'),()=>save(r.key+'-result.json',r.output)),src);
+ demo.append(el('pre','python -m sports_data_pilots run '+r.key),actions,details(t('Esimerkin tulos','Example result'),pretty(r.output),true),details(t('Syöte ja yksiköt','Input and units'),t(r.translations.schema,r.schema)),details(t('Menetelmän rajat','Limitations'),t(r.translations.limits,r.limits)));
+ const practical=el('section','','block');
+ practical.append(el('h2',t('Omat tiedot','Your own data')),el('p',t('Asenna kokoelma sen pääkansiosta. Lataa esimerkkisyöte, vaihda luvut omiin havaintoihisi ja aja toinen komento samassa kansiossa kuin syötetiedosto.','Install the collection from its root folder. Download the example input, replace the values and run the second command from the folder containing your input.')),el('pre','python -m pip install .\npython -m sports_data_pilots run '+r.key+' '+r.key+'-input.json'));
+ const j=visible.findIndex(x=>x.id===id),nav=el('div','','next');
+ nav.append(action(t('← Edellinen','← Previous'),()=>select(visible[j-1].id,true),j===0),el('span',(j+1)+' / '+visible.length),action(t('Seuraava →','Next →'),()=>select(visible[j+1].id,true),j===visible.length-1));
+ root.append(hero,evidence,demo,practical,nav);
+ if(scroll){h.focus({preventScroll:true});root.scrollIntoView({block:'start'});const active=get('list').querySelector('[aria-current=true]');if(active)active.scrollIntoView({block:'nearest'})}
+}
+function filter(){
+ const q=get('q').value.trim().toLowerCase(),group=+get('group').value;
+ const list=get('list'),menu=get('mobile');
+ visible=cards.filter(r=>(!group||r.category===group-1)&&[r.name,r.question,r.fi,r.en,pad(r.id)].join(' ').toLowerCase().includes(q));
+ list.replaceChildren();menu.replaceChildren();
+ get('count').textContent=visible.length+' / '+cards.length;
+ menu.hidden=!visible.length;
+ for(const r of visible){
+   const b=action('',()=>select(r.id,false));b.dataset.id=r.id;b.append(el('span',pad(r.id)),document.createTextNode(r.name));list.append(b);
+   menu.append(option(pad(r.id)+' · '+r.name,r.id))
+ }
+ if(visible.length)select(visible.some(r=>r.id===id)?id:visible[0].id,false);
+ else{
+   const h=el('h1',t('Ei osumia','No results'));h.id='heading';
+   get('panel').replaceChildren(h,action(t('Tyhjennä haku','Clear search'),()=>{get('q').value='';get('group').value='0';filter();get('q').focus()}))
+ }
+}
+function language(english){
+ en=english;document.documentElement.lang=locale();get('fi').setAttribute('aria-pressed',String(!en));get('en').setAttribute('aria-pressed',String(en));
+ const n=+get('group').value;
+ get('group').replaceChildren(...groups.map((v,i)=>option(v[+en],i)));get('group').value=n;
+ get('group').setAttribute('aria-label',t('Aihe','Topic'));get('mobile').setAttribute('aria-label',t('Valitse pilotti','Select a pilot'));
+ get('searchLabel').textContent=t('Hae pilottia','Find a pilot');get('q').placeholder=t('Esim. uimari','Try cycling');
+ const bundled=/\/guide\/Sports-Data-Pilots\.html$/i.test(location.pathname);
+ get('pdf').textContent=bundled?t('Kuvitettu opas · PDF','Illustrated guide · FI'):t('Lataa PDF ↗','Download PDF · FI ↗');
+ get('pdf').href=bundled?'Sports-Data-Pilots.pdf':'https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots.pdf';
+ filter()
+}
+get('q').oninput=filter;get('group').onchange=filter;get('mobile').onchange=()=>select(+get('mobile').value,false);
+get('fi').onclick=()=>language(false);get('en').onclick=()=>language(true);
+const request=new URLSearchParams(location.search);
+const requested=cards.find(r=>[r.key,String(r.id),pad(r.id)].includes(request.get('pilot')));
+if(requested)id=requested.id;
+language(request.get('lang')==='en');
+const initial=get('list').querySelector('[aria-current=true]');
+if(initial)get('list').scrollTop=initial.offsetTop-get('list').offsetTop-12;
+</script>
+</body></html>

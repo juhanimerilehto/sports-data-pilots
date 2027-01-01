@@ -1,14 +1,14 @@
 # Sports Data Pilots
 
-[Suomeksi](README.md) · Pilots 01–20 · Reserved DOI 10.5281/zenodo.25854236 · [Citation](CITATION.cff)
+[Suomeksi](README.md) · Pilots 01–20 · [DOI 10.5281/zenodo.25854236](https://doi.org/10.5281/zenodo.25854236) · [Citation](CITATION.cff)
 
 **Can nearby bicycle counters help reconstruct a missing hour? How can you spot two swapped accelerometers?** Explore 20 small Python tools for data analysis and machine learning in sport and physical activity. Each pilot comes with a worked example, an evaluation and source notes.
 
-[Interactive guide](guide/Sports-Data-Pilots.html) · [Illustrated PDF in Finnish](guide/Sports-Data-Pilots.pdf) · [Editable slides](guide/Sports-Data-Pilots.pptx) · [Evaluation](EVALUATION.md)
+[Download the interactive guide · HTML](https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots.html) · [Download the collection · ZIP](https://github.com/juhanimerilehto/sports-data-pilots/releases/download/v1.0.0/Sports-Data-Pilots-1.0.0.zip) · [Illustrated PDF in Finnish](guide/Sports-Data-Pilots.pdf) · [Editable slides](guide/Sports-Data-Pilots.pptx) · [Evaluation](EVALUATION.md)
 
 ## Explore in a browser
 
-[Download the collection](https://github.com/juhanimerilehto/sports-data-pilots/archive/refs/heads/main.zip), extract it and open `guide/Sports-Data-Pilots.html`. Select EN. Browse by topic, read the results and download example inputs and outputs. The guide works offline without setup.
+Open the downloaded HTML file in a browser. If you downloaded the whole collection, extract the ZIP and open `guide/Sports-Data-Pilots.html`. The PDF guide is included in the ZIP. Select EN. Browse by topic, read the results and download example inputs and outputs. The guide works offline without setup.
 
 Append `?pilot=06&lang=en` to the local guide address to open BikeBalance in English.
 
@@ -73,7 +73,7 @@ You can also install the [collection wheel](release/sports_data_pilots-1.0.0-py3
 
 Check the sampling interval, units and measurement protocol before applying a method. Evaluate on independent data, keep identifiers and raw files out of version control and use PulseWindow only for research quality checks.
 
-Collection maintainer · Juhani Merilehto
+Collection maintainer · Juhani Merilehto · University of Turku - Faculty of Technology
 
 Cite [this collection](CITATION.cff) and include the pilot name and version. Development and documentation were AI-assisted. The software is available under the [MIT license](LICENSE). Third-party data and research are governed by their own terms. Illustrations were generated for this collection using AI.
 

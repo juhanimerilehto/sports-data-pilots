@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=65","wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sportlab-bracketlab"
+version = "0.1.1"
+description = "Compare tournament schedules under a fixed match budget"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23.5,<2", "threadpoolctl>=3.1,<4", "scipy>=1.10,<1.15"]
+
+authors = [{name = "Juhani Merilehto"}]
+license = {file = "LICENSE"}
+classifiers = ["License :: OSI Approved :: MIT License"]
+
+[project.scripts]
+bracketlab = "bracketlab:main"
+
+[project.urls]
+Repository = "https://github.com/juhanimerilehto/sports-data-pilots/tree/main/pilots/bracketlab"
+
+[tool.setuptools]
+py-modules = ["bracketlab"]
+
+[tool.setuptools.data-files]
+"share/sportlab-bracketlab" = ["README.md", "LICENSE", "example.py", "benchmark.py", "results.json", "inputs.sha256", "requirements-test.txt", "test_model.py", "test_example.py"]
+
+[tool.pytest.ini_options]
+addopts = "--capture=sys"

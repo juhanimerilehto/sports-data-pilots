@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "key": "cyclegap",
+    "name": "CycleGap",
+    "question": "Montako pyöräilijää ajoi ohi katkon aikana?",
+    "fi": "Ohjelma arvioi pyöräilijöiden ohituksia tunti kerrallaan muiden laskurien, viikonpäivän ja kellonajan perusteella. Se ilmoittaa arvion vaihteluvälin ja jättää liian epävarmat tunnit täyttämättä.",
+    "evidence": "Helsingin kolmella laskurilla peitettiin tunnettuja lukemia. Ohjelma antoi arvion 25 045 tunnille ja jätti 1 212 tuntia avoimeksi. Keskimääräinen poikkeama oli laskurista riippuen 6,45–10,48 ohitusta tunnissa.",
+    "en": "Reconstruct missing hourly bicycle counts with an abstention rule",
+    "method": "A histogram boosting model borrows strength from simultaneous counters. Scale holdout residuals by the square root of the predicted count plus one. Withhold estimates for sparse inputs and wide intervals.",
+    "limits": "Offline reconstruction requires functioning nearby counters. Calendar drift can degrade coverage. Intervals measure model error against the recorded counter, including any undetected faults.",
+    "results": "On accepted hours, mean absolute error ranged from 6.45 to 10.48 crossings per hour across three Helsinki stations. Of 26,257 eligible hours, 1,212 were withheld. Coverage varied from 90.0% to 98.1%. The weekday-hour comparison does not account for month or recent traffic.",
+    "files": [
+      "Helsingin_pyorailijamaarat.xlsx"
+    ],
+    "schema": "train and calibration rows contain [hour, weekday, reference counter counts..., target count]. query rows omit the last column. Use null for missing reference readings. The optional max_width limits acceptable interval width in passages per hour."
+  },
+  {
+    "id": 2,
+    "key": "skiswitch",
+    "name": "SkiSwitch",
+    "question": "Mitä tekniikkaa hiihtäjä käyttää?",
+    "fi": "Ohjelma luokittelee valmiiksi rajatun luisteluhiihdon liikesyklin tekniikkaan G2, G3 tai G4. Se vertaa ranteiden ja nilkkojen liikeratoja ja merkitsee epävarmat luokitukset tarkistettaviksi.",
+    "evidence": "Kolmen hiihtäjän 255 valmiiksi rajatusta syklistä 15,3 % sai tarkistusmerkinnän. Käyttäjä rajaa liikesyklit ennen analyysiä.",
+    "en": "Flag uncertain skating gear cycles from pose tracks",
+    "method": "Resample each cycle to 24 phases after centering and scaling by typical wrist-to-ankle distance. A forest learns bilateral excursion and synchrony patterns. Send low vote shares to manual review.",
+    "limits": "Requires segmented cycles. A low vote share is a review heuristic. Transition timestamps between videos cannot be inferred. No videos, athlete tracks or pretrained weights are distributed.",
+    "results": "Macro F1 was 0.930 across 255 pre-segmented cycles from three held-out skiers. The review flag covered 15.3% of cycles. Results do not extend to an unsegmented video stream.",
+    "files": [
+      "ski.zip"
+    ],
+    "schema": "train and query are lists of cycles. Each cycle has left and right wrist and ankle x,y trajectories in pixels (LWrist_x, LWrist_y and analogous keys). Supply Label (gear2, gear3, gear4) on training cycles. The order of query cycles is preserved."
+  },
+  {
+    "id": 3,
+    "key": "stepgap",
+    "name": "StepGap",
+    "question": "Montako askelta mittarilta jäi väliin?",
+    "fi": "Ohjelma etsii osittaiselle askelmittaukselle samankaltaisia ehjiä mittauspäiviä. Niiden avulla se arvioi tarkastelujakson askelmäärän, vaihteluvälin ja vilkkaimman tunnin.",
+    "evidence": "Testissä peitettiin osa kymmenen tunnin mittausjaksosta. Neljän tunnin aukolla arvio poikkesi mitatusta määrästä keskimäärin 1 874 askelta. Yksinkertaisen vertailutavan vastaava virhe oli 2 220 askelta.",
+    "en": "Estimate daily step totals and peak-hour uncertainty across a missing block",
+    "method": "Find the closest donor days on observed log counts. Draw complete missing blocks together, preserving their internal correlation. Return empirical quantiles and possible peak bins.",
+    "limits": "Donor spreads are sensitivity summaries without nominal coverage guarantees. Missing periods may be systematically more active. Peak ties select the first bin.",
+    "results": "With four hours hidden, median-based total predictions from neighbouring profiles missed by 1,874 steps on average versus 2,220 for the unconditional gap median. The 90% donor range covered 82.6% of totals. The timing of the peak was off by 1.34 hours on average.",
+    "files": [
+      "steps.xz",
+      "wear.xz"
+    ],
+    "schema": "donors is a matrix of complete step profiles. day is a partly observed profile with null gaps. Each bin is one clock hour by default. Keep all profiles on the same time grid."
+  },
+  {
+    "id": 4,
+    "key": "lajiluokka",
+    "name": "LajiLuokka",
+    "question": "Mikä liikuntapaikka on kyseessä?",
+    "fi": "Ohjelma ehdottaa suomalaisen liikuntapaikan nimen perusteella LIPAS-luokituksen mukaisia tyyppikoodeja. Käyttäjä näkee myös ehdotusta tukevan vertailunimen.",
+    "evidence": "Testissä oli 2 590 kohdetta kunnista, joiden kohteita ohjelma ei ollut nähnyt aiemmin. Ensimmäinen ehdotus osui 90,3 prosentissa tapauksista. Nimi voi sisältää lajityypin suoraan.",
+    "en": "Suggest Finnish sports facility codes from names",
+    "method": "Character n-grams work across inflections and compound words. TF-IDF neighbours vote by cosine similarity squared. The strongest supporting name is returned for audit.",
+    "limits": "Only use non-sensitive public names. The support values are relative neighbour weights. Shared names and conventional suffixes can inflate accuracy.",
+    "results": "On 2,590 names from held-out municipalities, the top-three match rate was 95.5%, compared with 43.1% for the three most frequent codes. A name can explicitly contain the type. The test does not isolate ambiguous names.",
+    "files": [
+      "sites.json"
+    ],
+    "schema": "train contains [Finnish name, type code] pairs. query is a list of new names. Codes are returned as strings."
+  },
+  {
+    "id": 5,
+    "key": "turnorrest",
+    "name": "TurnOrRest",
+    "question": "Milloin uimari kääntyi päädyssä?",
+    "fi": "Ohjelma etsii ranteen liikemittauksesta allasuinnin käännöksiä. Se yhdistää lähekkäiset havainnot yhdeksi tapahtumaksi ja ehdottaa sille kellonaikaa.",
+    "evidence": "Valitulla tunnistusherkkyydellä 12 uimarin testissä löytyi 21 käännöstä 39:stä. Vääriä havaintoja oli kuusi. Käännösmäärä vaatii vielä tarkistuksen.",
+    "en": "Separate pool turns from other wrist-motion windows",
+    "method": "A balanced forest scans two-second windows at half-second spacing. Consecutive turn predictions within three seconds are treated as one event. The highest vote sets its timestamp.",
+    "limits": "Label 0 includes activities beyond rest. Only turn detections and window scores are estimated. Start, finish and pool length are unknown.",
+    "results": "Among 39 annotated turns, the selected 0.45 threshold identified 21 with six false positives. Event F1 rose from 0.537 at the 0.35 default to 0.636. A first exploratory run on swimmers 8–11 found four of 13 turns. Those records are excluded from the final comparison.",
+    "files": [
+      "swim0.csv",
+      "swim1.csv",
+      "swim2.csv",
+      "swim3.csv",
+      "swim4.csv",
+      "swim5.csv",
+      "swim6.csv",
+      "swim7.csv",
+      "swim8.csv",
+      "swim9.csv",
+      "swim10.csv",
+      "swim11.csv",
+      "swim12.csv",
+      "swim13.csv",
+      "swim14.csv",
+      "swim15.csv",
+      "swim16.csv",
+      "swim17.csv",
+      "swim18.csv",
+      "swim19.csv",
+      "swim20.csv",
+      "swim21.csv",
+      "swim22.csv",
+      "swim23.csv"
+    ],
+    "schema": "train contains [vector, label] rows from describe(). Labels 0, 1 and 5 indicate other, swimming and turn. signal contains ordered 30 Hz rows [ax,ay,az,gx,gy,gz]."
+  },
+  {
+    "id": 6,
+    "key": "bikebalance",
+    "name": "BikeBalance",
+    "question": "Miltä asemilta pyörät vähenevät aamulla?",
+    "fi": "Ohjelma arvioi kaupunkipyöräasemien aamun lähtöjen ja palautusten erotuksen. Se järjestää asemat muutoksen suuruuden mukaan ja antaa asemakohtaisen vaihteluvälin.",
+    "evidence": "Helsingin seudun testissä tarkasteltiin neljää aamua kello 6–10. Asemakohtainen virhe oli keskimäärin 5,23 pyörää. Pyörien siirrot ja toteutumaton kysyntä jäävät tarkastelun ulkopuolelle.",
+    "en": "Rank city bike stations by expected morning net departures",
+    "method": "Pool stations and fit a gradient boosting model to lagged net flows, weekday, weekly imbalance and volatility. Use the recent absolute prediction error on a reserved week to form an empirical range.",
+    "limits": "The output describes recorded trips. Rebalancing, occupancy and unmet demand are unobserved. Seven residuals per station give a coarse range.",
+    "results": "Over four test mornings, station MAE was 5.23 bikes versus 6.66 for a one-week lag. On average seven of the ten largest absolute net flows appeared in the predicted top ten. The four dates do not represent a full season.",
+    "files": [
+      "hsl4.csv",
+      "hsl5.csv",
+      "hsl6.csv"
+    ],
+    "schema": "history maps station IDs to equally spaced daily departures minus arrivals. start_weekday is the weekday of the first observation (Monday 0). Supply at least 28 consecutive days per station."
+  },
+  {
+    "id": 7,
+    "key": "sitbreak",
+    "name": "SitBreak",
+    "question": "Milloin istuminen keskeytyi?",
+    "fi": "Ohjelma tunnistaa istumasta nousut ja istuutumiset jatkuvasta vyötäröanturin mittauksesta. Se arvioi asennonvaihdon suunnan ja ajankohdan sekä yhdistää lähekkäiset havainnot.",
+    "evidence": "Testin 12 mittauksessa oli 24 asennonvaihtoa. Ohjelma tunnisti niistä 20 oikeaan suuntaan kahden sekunnin tarkkuudella ja tuotti neljä väärää havaintoa.",
+    "en": "Locate sit-to-stand and stand-to-sit events in continuous waist IMU data",
+    "method": "Scan two-second windows four times per second. A balanced forest uses directional changes and rotational energy. Suppress competing peaks within 1.5 seconds.",
+    "limits": "Designed for the HAPT waist-mounted protocol. Window centering is retrospective. Brief events can merge. Test independently before interpreting daily behaviour.",
+    "results": "Twenty of 24 transitions matched in 12 test sessions with four false positives. The 0.318-second mean absolute timing error is conditional on a correct match.",
+    "files": [
+      "hapt.zip"
+    ],
+    "schema": "train contains [feature vector, class] pairs from windows(). Classes are 0 for background, 7 for sitting down and 8 for standing up. signal contains rows of three acceleration and three angular velocity channels at 50 Hz."
+  },
+  {
+    "id": 8,
+    "key": "sensorbudget",
+    "name": "SensorBudget",
+    "question": "Mihin liikeanturi kannattaa kiinnittää?",
+    "fi": "Ohjelma vertailee eri puolille kehoa sijoitettujen anturien yhdistelmiä käyttäjän antamaan laitemäärään asti. Se valitsee yhdistelmän sen mukaan, kuinka hyvin liikkeet erottuvat eri henkilöillä.",
+    "evidence": "Valinta tehtiin kuuden henkilön mittauksilla ja arvioitiin kahdella muulla henkilöllä. Vasemman jalan anturi oli yhden laitteen valinta tässä aineistossa. Tulos voi vaihtua osallistujajoukon mukana.",
+    "en": "Select wearable placements under a sensor budget",
+    "method": "Exhaustively compare subsets using group-disjoint cross-validation of a decision tree. Select on mean macro F1, breaking ties in favour of fewer sensors. The benchmark re-tests selected subsets on unseen people.",
+    "limits": "Cost counts devices and ignores battery draw. With few participants the winning subset can be unstable.",
+    "results": "The single left-leg sensor selected by inner validation reached 0.557 macro F1 on two held-out participants. Five devices reached 0.683. The selected two-device configuration was slightly worse than one device.",
+    "files": [
+      "dsads.zip"
+    ],
+    "schema": "x has axes observation, sensor, feature. y stores activity labels. group identifies people. budget sets the maximum number of sensors (1–8)."
+  },
+  {
+    "id": 9,
+    "key": "regainclock",
+    "name": "RegainClock",
+    "question": "Ehtiikö joukkue syöttää viidessä sekunnissa?",
+    "fi": "Ohjelma arvioi jalkapallon tapahtumatiedoista, kirjaako viimeksi syöttänyt joukkue uuden syötön viiden sekunnin kuluessa vastustajan syötöstä. Se käyttää syöttöjen paikkoja ja ajoitusta.",
+    "evidence": "Ranskan otteluissa tarkasteltiin 49 537 tilannetta. Ero pelkän kenttäalueen perusteella tehtyyn arvioon oli pieni. Mittari ei yksin kuvaa prässiä tai varsinaista pallonhallintaa.",
+    "en": "Score fast team returns following a football turnover",
+    "method": "A shallow random forest estimates whether the last passing side will record another pass within five seconds after an opponent pass. Compare with spatial bins.",
+    "limits": "This event-stream proxy misses unrecorded actions, actions other than passes and control without passing. It does not identify pressing tactics.",
+    "results": "On French events, Brier loss was 0.15684 versus 0.15758 for spatial cells. This is a small difference. Evaluate additional leagues and independently audited changes of control before interpreting it.",
+    "files": [
+      "events.zip"
+    ],
+    "schema": "train contains [x,y,seconds_into_half,regained] at turnovers. Coordinates are percentage points from the losing team perspective. query omits regained. Output is conditional on the supplied turnover definition."
+  },
+  {
+    "id": 10,
+    "key": "inningsrange",
+    "name": "InningsRange",
+    "question": "Montako pistettä krikettijoukkue saa?",
+    "fi": "Ohjelma arvioi T20-kriketin ensimmäisen lyöntivuoron lopputuloksen kuuden tai kymmenen syöttösarjan jälkeen. Se antaa keskimmäisen arvion sekä ala- ja ylärajan.",
+    "evidence": "Testin 426 pelitilanteessa keskimääräinen poikkeama oli 21,67 juoksua. Tavoiteltu 80 prosentin vaihteluväli kattoi 69,5 prosenttia tuloksista, joten väli jäi liian kapeaksi.",
+    "en": "Estimate a T20 first-innings score distribution at six or ten overs",
+    "method": "Three quantile regressions model the remaining runs. Sort fitted quantiles to repair crossings and add the current score back.",
+    "limits": "Training and inference must use the same landmarks and competition rules. Rain-curtailed matches and innings already over at the landmark are outside scope.",
+    "results": "MAE was 21.67 runs compared with 24.58 for the run-rate projection. The central 80% interval covered only 69.5% of outcomes. Recalibrate before relying on these bounds.",
+    "files": [
+      "cricket.zip"
+    ],
+    "schema": "train contains [completed overs, runs, wickets lost, final score]. query contains the first three values. Use scheduled 20-over matches."
+  },
+  {
+    "id": 11,
+    "key": "stridecheck",
+    "name": "StrideCheck",
+    "question": "Kuinka paljon askel jarruttaa juoksua?",
+    "fi": "Ohjelma arvioi juoksuaskelen suurimman jarruttavan voiman liikemittauksista. Toinen malli arvioi mahdollisen virheen ja asettaa askelet luotettavuusjärjestykseen.",
+    "evidence": "Juoksumatolla opetettua mallia kokeiltiin 117 askelsyklillä muilla juoksijoilla eri alustalla. Keskimääräinen poikkeama pieneni noin 14 prosenttia, kun tarkasteluun valittiin luotettavimmaksi arvioitu puolikas.",
+    "en": "Estimate reliability of stride-level braking force predictions",
+    "method": "Fit extra trees to a braking target. Learn expected absolute error with a second forest using out-of-runner residuals. Rank strides by predicted error for selective analysis.",
+    "limits": "Error estimates may fail on new surfaces. A research tool for quality checks only. Force output units match the chosen training labels.",
+    "results": "On 117 held-out overground strides, MAE was 0.0309 in source units. Retaining the half with the smallest expected error reduced MAE to 0.0265. Different athletes and surfaces change together in this test.",
+    "files": [
+      "run.zip"
+    ],
+    "schema": "train rows contain [runner ID, stride feature vector, nonnegative braking target]. query contains feature vectors. Use at least three runners."
+  },
+  {
+    "id": 12,
+    "key": "holdtrace",
+    "name": "HoldTrace",
+    "question": "Mikä kiipeilyote jäi kirjaamatta?",
+    "fi": "Ohjelma järjestää kiipeilyreitin otteet sen mukaan, mikä niistä sopii käden tai jalan kirjauksista puuttuvaan kohtaan. Se hyödyntää viereisiä kosketuksia ja saman reitin aiempia suorituksia.",
+    "evidence": "Testissä oikea ote löytyi 77,6 prosentissa 732 peitetystä kohdasta. Käyttäjä tarvitsee valmiit otetiedot ja tiedon puuttuvan merkinnän paikasta.",
+    "en": "Rank missing climbing holds using route-specific movement sequences",
+    "method": "A smoothed bidirectional Markov bridge ranks the hidden hold by predecessor and successor evidence. Scores are normalized across the training vocabulary.",
+    "limits": "Input consists of annotated contacts. Visibility without contact annotations cannot be inferred. No computer vision or automatic correction. Unseen holds cannot be proposed.",
+    "results": "The model restored 77.6% of 732 hidden interior contacts, compared with 9.7% for a route-and-limb mode. This is a constrained reconstruction task with both adjacent contacts visible.",
+    "files": [
+      "p1_green_holdUsage.csv",
+      "p1_orange_holdUsage.csv",
+      "p2a_green_holdUsage.csv",
+      "p2a_orange_holdUsage.csv",
+      "p2b_green_holdUsage.csv",
+      "p2b_orange_holdUsage.csv",
+      "p3_green_holdUsage.csv",
+      "p3_orange_holdUsage.csv",
+      "p4_green_holdUsage.csv",
+      "p4_orange_holdUsage.csv",
+      "p5_green_holdUsage.csv",
+      "p5_orange_holdUsage.csv",
+      "p6_green_holdUsage.csv",
+      "p6_orange_holdUsage.csv",
+      "p7_green_holdUsage.csv",
+      "p7_orange_holdUsage.csv",
+      "p8_green_holdUsage.csv",
+      "p8_orange_holdUsage.csv",
+      "p9_green_holdUsage.csv",
+      "p9_orange_holdUsage.csv",
+      "p10_green_holdUsage.csv",
+      "p10_orange_holdUsage.csv"
+    ],
+    "schema": "train is a list of hold-ID sequences for one route. sequence is an observed track with a single missing contact encoded as null. Use separate tracks per hand or foot."
+  },
+  {
+    "id": 13,
+    "key": "setboundary",
+    "name": "SetBoundary",
+    "question": "Milloin treenisarja alkaa ja päättyy?",
+    "fi": "Ohjelma paikantaa käsivarren kiihtyvyysmittauksesta toistuvia harjoitusliikkeitä. Se yhdistää lyhyiden katkosten erottamat liikkeet pidemmiksi harjoitusjaksoiksi.",
+    "evidence": "Tulosta verrattiin 19 henkilön harjoituksissa aikaan, jolle oli kirjattu toistoja. Testi mittasi aktiivisen ajan löytymistä. Sarjojen täsmälliset rajat vaativat oman arvioinnin.",
+    "en": "Locate sustained repetitions in arm acceleration streams",
+    "method": "A forest uses energy, spectral concentration and change in 4-second windows with one-second hops. Fill brief gaps and keep runs of at least four consecutive positive centers.",
+    "limits": "The method targets sustained counted exercises. It cannot infer intended splits within continuous activity. Timestamps refer to window centers.",
+    "results": "Active-time F1 was 0.743 on first visits from 19 held-out people, versus 0.394 for marking the entire recording as active. Counted segments may omit other genuinely active movements.",
+    "files": [
+      "reco.mat"
+    ],
+    "schema": "train contains [vector, binary active label] windows generated by describe(). signal is sampled at 50 Hz with three columns of acceleration in g. gap is the maximum off time in seconds to bridge."
+  },
+  {
+    "id": 14,
+    "key": "sensorswap",
+    "name": "SensorSwap",
+    "question": "Menivätkö anturien tiedot sekaisin?",
+    "fi": "Ohjelma tarkistaa ranteen, rinnan ja nilkan mittauskanavien järjestyksen. Se vertailee kaikkia kuutta vaihtoehtoa ja näyttää kahden parhaan ratkaisun eron.",
+    "evidence": "Oikea järjestys löytyi 93 mittausjaksolla 94:stä. Järjestyksiä vaihdeltiin tallennetuissa tiedoissa. Käytössä irronneita tai siirtyneitä antureita ei kokeiltu.",
+    "en": "Audit wrist, chest and ankle channel order",
+    "method": "Model orientation and signal energy with a forest, then maximize joint log probability over all six permutations. A margin between the two best assignments helps prioritize review.",
+    "limits": "The synthetic swap test measures channel permutations. Mounting angle and physical dislodgement are different failure modes.",
+    "results": "Across 94 windows with known permutations, 93 assignments were exactly correct. No unchanged window triggered an alert in this small sample. Physical sensor swaps remain untested.",
+    "files": [
+      "pamap.zip"
+    ],
+    "schema": "train and query contain windows with axes [three devices, time samples, three acceleration axes]. Training devices must be in wrist, chest, ankle order. Query order is unknown."
+  },
+  {
+    "id": 15,
+    "key": "rallysearch",
+    "name": "RallySearch",
+    "question": "Mistä löytyy tuttu sulkapalloralli?",
+    "fi": "Ohjelma hakee sulkapallon palloralleja lyöntien tyypin ja järjestyksen perusteella. Se järjestää tulokset sen mukaan, kuinka vähän lyöntisarjaa täytyisi muuttaa vastaamaan hakua.",
+    "evidence": "Jokaisesta 270 hausta poistettiin yksi lyönti. Alkuperäinen ralli oli aina valmiiksi hakemistossa. Valmentajat eivät ole vielä arvioineet ehdotusten hyötyä.",
+    "en": "Find badminton rallies by ordered stroke patterns",
+    "method": "Fit a TF-IDF index over contiguous stroke unigrams, bigrams and trigrams. Rerank nearest vectors with length-normalized edit similarity to separate patterns with the same stroke counts.",
+    "limits": "Results reflect sequence similarity. Tactical usefulness requires independent coach review. Videos and tracking data are excluded.",
+    "results": "The target appeared among the first five results for all 270 shortened queries. Each target was present in the index. This easy known-item test gives no evidence about coach preferences.",
+    "files": [
+      "shuttle.zip"
+    ],
+    "schema": "rallies maps recording IDs to ordered stroke labels. query is a sequence of labels. Optional k sets the number of results."
+  },
+  {
+    "id": 16,
+    "key": "servemap",
+    "name": "ServeMap",
+    "question": "Mihin pelaaja syöttää tasatilanteessa?",
+    "fi": "Ohjelma arvioi tennispelaajan ensimmäisen syötön suuntien todennäköisyydet pelaajan, syöttöpuolen ja pistetilanteen perusteella. Se yhdistää harvinaisten tilanteiden havaintoja pelaajan tavanomaiseen jakaumaan.",
+    "evidence": "Vuoden 2025 aineistossa oli 90 301 testipistettä. Pistetilanteen tuoma lisähyöty jäi pieneksi verrattuna pelaajan ja syöttöpuolen tietoihin. Tennis Abstractin aineistolla on erilliset käyttöehdot.",
+    "en": "Estimate score-dependent tennis serve direction distributions",
+    "method": "An empirical Bayes model smooths player-side frequencies toward the global rate, then score-specific rates toward player-side rates. Report sample size and posterior change for each context.",
+    "limits": "The point sample and charting coverage may be selective. Execute only on authorized input. The optional Tennis Abstract input is CC BY-NC-SA 4.0. No points or player models included.",
+    "results": "Score-conditioned log loss was 0.92065 compared with 0.92264 for the player-side reference on 90,301 points. The small gain warrants testing on more seasons before drawing tactical conclusions.",
+    "files": [
+      "tennis.csv"
+    ],
+    "schema": "train rows are [server, side, score, direction]. Use three direction codes 4, 5 and 6. query rows omit direction. side and score are categorical strings."
+  },
+  {
+    "id": 17,
+    "key": "kenttapari",
+    "name": "KenttaPari",
+    "question": "Onko sama kenttä rekisterissä kahdesti?",
+    "fi": "Ohjelma etsii lähekkäisiä liikuntapaikkoja ja arvioi nimen, numeroinnin, tyypin ja etäisyyden avulla, kuvaavatko kaksi merkintää samaa kohdetta. Se järjestää parit tarkistamista varten.",
+    "evidence": "Kokeessa käytettiin LIPAS-nimiä sekä simuloituja sijainteja ja kaksoiskirjauksia. Ensimmäisestä sadasta parista 93 vastasi keinotekoista sääntöä. Tulos ei kerro rekisterin todellisten virheiden määrää.",
+    "en": "Prioritize possible duplicate Finnish sports facilities for human review",
+    "method": "A spatial tree proposes nearby candidates. A logistic model combines distance, name similarity, type and conflicting numbers. Returns scored pairs and evidence. Labeled pairs are excluded from suggestions.",
+    "limits": "Review-only utility. A shared facility address is not proof of identity. The included simulation tests numbered neighbours, not the prevalence of duplicates in Finland.",
+    "results": "Of the first 100 flagged pairs, 93 matched the artificial duplicate rule, compared with 39 sorted by distance. The generator creates simple edits and numeric suffixes. No real duplicate labels were available.",
+    "files": [
+      "sites.json"
+    ],
+    "schema": "sites contains [ID, name, type, east metres, north metres] in a common projected coordinate system. labels contains [ID, ID, same] with 0 or 1. radius is in metres."
+  },
+  {
+    "id": 18,
+    "key": "volleyrepair",
+    "name": "VolleyRepair",
+    "question": "Mikä lentopallorallin tapahtuma puuttuu?",
+    "fi": "Ohjelma tarkistaa lentopallon tapahtumajonosta puuttuvan tai epäilyttävän merkinnän. Se vertaa mahdollisia korvauksia edeltävään ja seuraavaan tapahtumaan sekä käyttäjän antamiin sääntöihin.",
+    "evidence": "Ohjelma palautti kaikki 150 piilotettua merkintää simulaatiossa. Yksinkertaiset tapahtumasäännöt helpottivat tehtävää. Oikeilla ottelukirjauksilla tulosta ei ole vahvistettu.",
+    "en": "Rank plausible replacements in a volleyball rally log",
+    "method": "A Laplace-smoothed transition model evaluates the two links around each symbol. Rank changes by gain in local log likelihood subject to optional transition rules. Use ? for a missing event.",
+    "limits": "This diagnostic evaluates substitutions at known positions. Real scouting conventions vary. Suggested changes must be checked against the source match.",
+    "results": "All 150 hidden tokens were recovered under the small simulation grammar. This ceiling result may be a property of the grammar. Real scouting errors and intact match logs still need evaluation.",
+    "files": [],
+    "schema": "train contains sequences of event symbols from complete rallies. query contains one event sequence to audit. Optionally supply allowed mapping each predecessor to permitted successors, including START and END."
+  },
+  {
+    "id": 19,
+    "key": "bracketlab",
+    "name": "BracketLab",
+    "question": "Miten turnaukseen saa tasaisia otteluita?",
+    "fi": "Ohjelma vertaa satunnaista, ennakkosijoituksiin perustuvaa ja tulosten mukaan muuttuvaa otteluparien muodostusta. Se simuloi joukkueiden otteluja ja laskee tasaisten pelien sekä uusintaottelujen määrät.",
+    "evidence": "Yhdessä 12 joukkueen ja 30 ottelun simulaatioasetelmassa tasaisten ottelujen osuudet olivat 51,6 % tuloksiin perustuvalla parituksella ja 32,1 % arvonnalla. Edellinen tuotti myös enemmän uusintaotteluita.",
+    "en": "Compare tournament schedules under a fixed match budget",
+    "method": "Simulate random pairings, noisy seed pairings and adaptive pairings. Online Bradley–Terry gradient updates learn strengths after each result. Prefer unused pairings and report rematches. A close match has latent win probability between 30 and 70 percent.",
+    "limits": "Simulation only. This compares pairing policies over complete rounds. Byes, elimination brackets, simultaneous court constraints and player experience are outside this model.",
+    "results": "With 30 games across 12 teams, adaptive pairing delivered a 51.6% close-match rate in the logistic simulation, compared with 48.9% for noisy seeding and 32.1% for random pairing. Adaptive pairing also produced more rematches than the random policy.",
+    "files": [],
+    "schema": "strengths contains latent strengths for an even number of teams. budget is an upper bound on games. trials controls replications and noise controls seed uncertainty. Optional link is logistic or normal."
+  },
+  {
+    "id": 20,
+    "key": "pulsewindow",
+    "name": "PulseWindow",
+    "question": "Milloin sykelukemaa kannattaa epäillä?",
+    "fi": "Ohjelma arvioi ranteen optisesta mittauksesta lasketun sykkeen virhettä. Se yhdistää sykemittauksen ja ranteen liikkeen tiedot ja asettaa kahdeksan sekunnin jaksot tarkistusjärjestykseen.",
+    "evidence": "Kahdella testihenkilöllä virhe oli keskimäärin 4,59 lyöntiä minuutissa, kun 75 % jaksoista säilytettiin. Pelkän liikkeen perusteella valituilla jaksoilla se oli 10,43. Käyttötarkoitus on tutkimusaineiston laadunvalvonta.",
+    "en": "Flag wrist pulse windows with likely spectral estimation error",
+    "method": "Estimate pulse from the strongest 0.7–3 Hz spectral peak. Fit a regression forest to absolute reference errors using spectral concentration, acceleration and motion overlap. Compare rejection with an acceleration-only filter.",
+    "limits": "Research quality control only. Results apply to this peak estimator. Excluding intense motion can change the population under analysis. Never use as clinical guidance.",
+    "results": "Retaining 75% of windows by estimated error gave 4.59 bpm MAE versus 10.43 bpm by motion alone on two held-out participants. Across all windows the spectral estimator missed by 12.79 bpm on average. Activity-specific retention needs further study.",
+    "files": [
+      "S10.pkl",
+      "S11.pkl",
+      "S12.pkl",
+      "S13.pkl",
+      "S14.pkl",
+      "S15.pkl"
+    ],
+    "schema": "train contains [feature vector, absolute error in bpm] rows. query is a list of feature vectors. describe() takes one 8-second BVP vector (64 Hz) and a 256 by 3 wrist acceleration matrix (32 Hz)."
+  }
+]

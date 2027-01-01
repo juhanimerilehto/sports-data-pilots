@@ -6,6 +6,7 @@ version: "1.0.0"
 authors:
   - family-names: Merilehto
     given-names: Juhani
+    affiliation: "University of Turku - Faculty of Technology"
 repository-code: "https://github.com/juhanimerilehto/sports-data-pilots"
 license: MIT
 abstract: >-
