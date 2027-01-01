@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Cite this software collection and include the name of the pilot you used."
+type: software
+title: "Sports Data Pilots — Twenty Python pilots for sports data analysis and machine learning"
+version: "1.0.0"
+authors:
+  - family-names: Merilehto
+    given-names: Juhani
+repository-code: "https://github.com/juhanimerilehto/sports-data-pilots"
+license: MIT
+abstract: >-
+  Study gaps in cycling and activity records, classify movements, inspect game
+  sequences and check sensor data. The collection brings together 20 Python pilots
+  with synthetic examples, test code, evaluation scripts, reported results and data-
+  source notes. The original source datasets are not included. Each method has a
+  specific evaluation setting and limits.
+keywords:
+  - sports analytics
+  - physical activity
+  - machine learning
+  - data analysis
+  - Python
+  - sports sensors
+  - cycling
+  - match analysis
+doi: "10.5281/zenodo.25854236"
