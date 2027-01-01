@@ -2,7 +2,7 @@
 
 [Suomeksi](README.md) · [English](README.en.md) · [Interactive guide](guide/Sports-Data-Pilots.html)
 
-Kaikki 20 vertailukoetta on toistettu. Vertailujen lähtöaineistoista tarkistettiin 70 tiedoston SHA-256-tiivisteet. Kaksi koetta käyttää pelkkää simulaatiota. Jokaisen pilotin koejärjestely ja rajoitukset löytyvät sen omasta ohjeesta. Numerot eivät ole keskenään vertailukelpoisia.
+Kaikki 20 vertailukoetta on toistettu. Vertailuissa tarkistettiin 70 syötteen SHA-256-tiivisteet. Eri tiedostoja oli 69, sillä LajiLuokka ja KenttaPari käyttävät samaa `sites.json`-tiedostoa. Kaksi koetta käyttää pelkkää simulaatiota. Jokaisen pilotin koejärjestely ja rajoitukset löytyvät sen omasta ohjeesta. Numerot eivät ole keskenään vertailukelpoisia.
 
 ## Reproduce the checks
 
@@ -21,11 +21,13 @@ python tools/reproduce.py --data ./data --only CycleGap
 python tools/reproduce.py --data ./data
 ~~~
 
-The second command requires all 70 files. The script checks filenames and SHA-256 before invoking benchmark.py in the specified order. It compares all JSON fields with relative tolerance 1e-8 and absolute tolerance 1e-9 for numbers. Source files are excluded from this release. Revised public data may have different checksums.
+The second command requires 69 distinct files. The 70 input checks include the same `sites.json` file for both LajiLuokka and KenttaPari. The script checks filenames and SHA-256 before invoking benchmark.py in the specified order. It compares all JSON fields with relative tolerance 1e-8 and absolute tolerance 1e-9 for numbers. The original datasets are excluded from this release. Revised public data may have different checksums.
 
 All 20 runs reproduced the recorded metrics in the reference environment. Depending on the pilot, the evaluation uses observations, simulated changes to measured data or entirely simulated events. A separate set of synthetic examples exercises the interfaces. Reproduction here measures computational agreement, and does not establish accuracy on new people, sites or competitions.
 
 ## Rebuild and verify
+
+The Zenodo ZIP includes `SHA256SUMS.txt` at its root. The automatic GitHub source ZIP contains the project files. Use the build command below to create a ZIP with its checksum manifest from the GitHub version.
 
 - Run `python tools/guide.py` to regenerate the illustrated HTML guide from the catalogue, Finnish notes, the local slide illustrations and the 20 live examples.
 - To test the guide, supply Playwright and a local Chromium browser. Use `node tests/browser.cjs`. The test uses an offline temporary profile. Set `EDGE_PATH` if needed.
